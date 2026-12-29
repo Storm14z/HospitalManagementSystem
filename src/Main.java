@@ -4,22 +4,18 @@ public class Main {
     private static final Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
-        // 3 пациента
         Patient p1 = new Patient("Alibek", 24, 15000.0);
         Patient p2 = new Patient("Dana", 31, 0.0);
         Patient p3 = new Patient("Timur", 19, 8500.0);
         Patient[] patients = {p1, p2, p3};
 
-        // 3 врача
         Doctor d1 = new Doctor("Dr. Smirnov", 45, "Cardiology");
         Doctor d2 = new Doctor("Dr. Ivanova", 38, "Neurology");
         Doctor d3 = new Doctor("Dr. Karimov", 50, "Therapy");
         Doctor[] doctors = {d1, d2, d3};
 
-        // Полиморфизм: Person[]
         Person[] people = {p1, p2, p3, d1, d2, d3};
 
-        // 2 департамента (агрегация)
         Department cardio = new Department("Cardiology Wing", 5);
         cardio.addDoctor(d1);
         cardio.addDoctor(d3);
@@ -28,7 +24,6 @@ public class Main {
         neuro.addDoctor(d2);
         Department[] departments = {cardio, neuro};
 
-        // 3 приёма (ассоциация + композиция)
         Appointment a1 = new Appointment(p1, d1, "2026-12-30", "10:00", "204");
         Appointment a2 = new Appointment(p2, d2, "2026-12-30", "11:30", "305");
         Appointment a3 = new Appointment(p3, d3, "2026-12-31", "09:15", "102");
